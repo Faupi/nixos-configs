@@ -80,10 +80,7 @@
     chaotic.url = "github:chaotic-cx/nyx/nyxpkgs-unstable";
 
     # Steamdeck components
-    jovian = {
-      url = "github:Jovian-Experiments/Jovian-NixOS";
-      inputs.nixpkgs.follows = "nixpkgs-unstable";
-    };
+    jovian.url = "github:Jovian-Experiments/Jovian-NixOS";
 
     # Steam plugin+theme loader
     millennium = {
