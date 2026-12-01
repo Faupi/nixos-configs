@@ -87,10 +87,23 @@ in
           # "NONE,RIGHT,focusdir,right"
         ];
 
-        bind = [
+        # Lockscreen-able binds
+        bindl = [
           # Cycle layouts
           "SUPER,SPACE,switch_keyboard_layout"
 
+          # Media
+          "NONE,XF86AudioPlay,spawn,dms ipc call mpris playPause"
+          "NONE,XF86AudioPrev,spawn,dms ipc call mpris previous"
+          "NONE,XF86AudioNext,spawn,dms ipc call mpris next"
+
+          # Volume
+          "NONE,XF86AudioLowerVolume,spawn,dms ipc call audio decrement 5"
+          "NONE,XF86AudioRaiseVolume,spawn,dms ipc call audio increment 5"
+        ];
+
+        # Normal binds
+        bind = [
           # Lock
           "SUPER,L,spawn,dms ipc call lock lock"
 
@@ -126,17 +139,8 @@ in
           "ALT,TAB,toggleoverview"
           "SUPER,O,toggleoverview"
 
-          # Media
-          "NONE,XF86AudioPlay,spawn,dms ipc call mpris playPause"
-          "NONE,XF86AudioPrev,spawn,dms ipc call mpris previous"
-          "NONE,XF86AudioNext,spawn,dms ipc call mpris next"
-
-          # Volume
-          "NONE,XF86AudioLowerVolume,spawn,dms ipc call audio decrement 5"
-          "NONE,XF86AudioRaiseVolume,spawn,dms ipc call audio increment 5"
-
-          # Mic mute
-          "NONE,F23,spawn,dms ipc call mic mute"
+          # Mic mute (F23 on mouse button)
+          "NONE,code:201,spawn,dms ipc call mic mute"
 
           # View tags
           "SUPER,1,view,1"

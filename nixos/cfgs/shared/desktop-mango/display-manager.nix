@@ -21,7 +21,7 @@ in
       defaultSession = "mango-uwsm";
 
       # Renamed to dux-greeter for 26.11
-      dms-greeter = {
+      dux-greeter = {
         enable = true;
         # Leave package and quickshell default - does not play well with dms flake!
         compositor.name = "sway"; # Switch to mangowc

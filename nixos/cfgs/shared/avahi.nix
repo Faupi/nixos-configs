@@ -15,11 +15,13 @@ in
       nssmdns4 = true;
       nssmdns6 = true;
 
-      publish = {
-        enable = true;
-        addresses = true;
-        domain = true;
-        workstation = true;
+      settings = {
+        publish = {
+          disable-publishing = false;
+          publish-domain = true;
+          publish-workstation = true;
+          publish-addresses = true;
+        };
       };
     };
 

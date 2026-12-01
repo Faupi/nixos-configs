@@ -31,7 +31,7 @@ in
           settings = {
             screencast = {
               chooser_type = "simple";
-              chooser_cmd = getExe' pkgs.unstable.wlr-utils "wlr-chooser";
+              chooser_cmd = getExe' pkgs.wlr-utils "wlr-chooser";
             };
           };
         };
@@ -122,7 +122,7 @@ in
 
     environment = {
       systemPackages = with pkgs; [
-        unstable.wlr-utils # Screenshots, recording, etc.
+        wlr-utils # Screenshots, recording, etc.
         wl-clipboard
         mango-context-menu
 

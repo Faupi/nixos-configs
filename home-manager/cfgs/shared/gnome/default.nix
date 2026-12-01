@@ -69,6 +69,7 @@ in
       };
 
       home.pointerCursor = {
+        enable = true;
         package = cursor.package;
         name = cursor.name;
         size = cursor.size;

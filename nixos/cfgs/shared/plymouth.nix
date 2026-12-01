@@ -19,10 +19,6 @@ in
         "udev.log_level=3"
         "systemd.show_status=auto"
       ];
-      initrd = {
-        verbose = false;
-        systemd.enable = true;
-      };
     };
   });
 }

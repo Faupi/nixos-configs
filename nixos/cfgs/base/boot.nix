@@ -17,7 +17,6 @@ in
       "options amdgpu noretry=0" # Enable retry, e.g. on page faults - improves stability
     ];
     supportedFilesystems = [ "ntfs" ];
-    initrd.systemd.enable = true; # Mostly for boot logging
     loader = fop-utils.mkDefaultRecursively {
       systemd-boot = {
         enable = true;
