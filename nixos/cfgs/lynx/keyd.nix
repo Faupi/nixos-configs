@@ -1,4 +1,6 @@
-{ pkgs, lib, ... }: {
+{ pkgs, lib, nixosModules, ... }: {
+  imports = [ nixosModules.keyd-app-options ];
+
   services.keyd = {
     enable = true;
     package = pkgs.keyd;

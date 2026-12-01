@@ -1,4 +1,4 @@
-{ config, lib, pkgs, ... }:
+{ config, lib, ... }:
 let
   cfg = config.services.keyd;
 in
@@ -15,26 +15,26 @@ in
   };
 
   config = lib.mkIf cfg.enable (lib.mkIf cfg.applicationMapper.enable {
-      users.groups.keyd = { };
-      users.users = lib.genAttrs cfg.applicationMapper.users (_: {
-        extraGroups = [ "keyd" ];
-      });
-
-      systemd.services.keyd.serviceConfig.CapabilityBoundingSet = [
-        "CAP_SETGID"
-      ];
-
-      systemd.user.services.keyd-application-mapper = {
-        description = "keyd application mapper";
-        partOf = [ "graphical-session.target" ];
-        after = [ "graphical-session.target" ];
-        wantedBy = [ "graphical-session.target" ];
-        path = [ cfg.package ];
-        serviceConfig = {
-          ExecStart = lib.getExe' cfg.package "keyd-application-mapper";
-          Restart = "on-failure";
-          RestartSec = 3;
-        };
-      };
+    users.groups.keyd = { };
+    users.users = lib.genAttrs cfg.applicationMapper.users (_: {
+      extraGroups = [ "keyd" ];
     });
+
+    systemd.services.keyd.serviceConfig.CapabilityBoundingSet = [
+      "CAP_SETGID"
+    ];
+
+    systemd.user.services.keyd-application-mapper = {
+      description = "keyd application mapper";
+      partOf = [ "graphical-session.target" ];
+      after = [ "graphical-session.target" ];
+      wantedBy = [ "graphical-session.target" ];
+      path = [ cfg.package ];
+      serviceConfig = {
+        ExecStart = lib.getExe' cfg.package "keyd-application-mapper";
+        Restart = "on-failure";
+        RestartSec = 3;
+      };
+    };
+  });
 }
