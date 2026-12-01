@@ -8,6 +8,11 @@
       url = "github:wamserma/flake-programs-sqlite";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    flake-input-patcher = {
+      url = "github:jfly/flake-input-patcher";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     #endregion
 
 
@@ -64,11 +69,6 @@
       url = "github:Gerg-L/spicetify-nix";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
-
-    zen-browser = {
-      url = "github:youwen5/zen-browser-flake/458cd16116c362a5e92d5db6bdc3599e4e8b1f4a"; # TODO: Unpin once https://github.com/youwen5/zen-browser-flake/issues/24 is resolved
-      inputs.nixpkgs.follows = "nixpkgs-unstable";
-    };
     #endregion
 
 
@@ -80,15 +80,12 @@
     chaotic.url = "github:chaotic-cx/nyx/nyxpkgs-unstable";
 
     # Steamdeck components
-    jovian = {
-      url = "github:Faupi/Jovian-NixOS";
-      inputs.nixpkgs.follows = "nixpkgs-unstable";
-    };
+    jovian.url = "github:Jovian-Experiments/Jovian-NixOS";
 
     # Steam plugin+theme loader
     millennium = {
-      url = "github:Faupi/Millennium"; # TODO: Switch to official flake once https://github.com/SteamClientHomebrew/Millennium/issues/934 is resolved
-      # url = "path:/home/faupi/src/Millennium";
+      # TODO: Switch to official flake once https://github.com/SteamClientHomebrew/Millennium/issues/934 is resolved. Cannot patch due to flake path diff.
+      url = "github:Faupi/Millennium";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -100,5 +97,15 @@
     #endregion
   };
 
-  outputs = args: import ./flake-outputs.nix args;
+  outputs = unpatchedInputs:
+    let
+      patcher = unpatchedInputs.flake-input-patcher.lib.x86_64-linux;
+
+      inputs = patcher.patch {
+        inherit unpatchedInputs;
+        flakePath = ./.;
+        patchSpec = { };
+      };
+    in
+    import ./flake-outputs.nix inputs;
 }
