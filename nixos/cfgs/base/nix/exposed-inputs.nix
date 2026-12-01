@@ -32,6 +32,7 @@ in
   nix = {
     nixPath = channelNixPath ++ [
       "nixpkgs-overlays=/etc/nixpkgs/overlays"
+      "nixos-system=${toString inputs.nixpkgs}/nixos" # Only for compatibility with nixos-rebuild
     ];
 
     registry = channelRegistry;
