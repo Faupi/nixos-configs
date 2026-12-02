@@ -1,11 +1,6 @@
 { pkgs, ... }:
 {
   boot = {
-    kernelParams = [
-      # Hopefully resolve the fucking nvme intermittently hanging up at random until the system reboots.
-      "nvme_core.default_ps_max_latency_us=0"
-    ];
-
     initrd = {
       availableKernelModules = [
         "nvme"
@@ -47,4 +42,10 @@
 
   nixpkgs.hostPlatform = "x86_64-linux";
   hardware.cpu.intel.updateMicrocode = true;
+
+  # NVMe
+  services.fstrim.enable = true;
+  hardware.block.scheduler = {
+    "nvme[0-9]*" = "mq-deadline";
+  };
 }
