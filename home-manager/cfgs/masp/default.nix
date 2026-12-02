@@ -10,7 +10,7 @@
     epiphany
     chromium
 
-    libreoffice-qt-fresh # TODO: Add config for icon theme (default has dark icons on dark background)
+    libreoffice-qt # TODO: Add config for icon theme (default has dark icons on dark background)
 
     (bottles.override { removeWarningPopup = true; })
     remmina
