@@ -93,7 +93,7 @@ in
     (mkSystem "fox" {
       system = "x86_64-linux";
       sharedConfigs = import ./nixos/cfgs/fox/shared-configs.nix;
-      targetNixpkgs = inputs.nixpkgs-unstable;
+      targetNixpkgs = inputs.jovian.inputs.nixpkgs;
       extraModules = [
         jovian.nixosModules.jovian # NOTE: Imports overlays too
         # nixosModules.decky
