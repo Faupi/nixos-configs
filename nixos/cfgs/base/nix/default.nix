@@ -31,7 +31,6 @@ in
         "lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ="
       ];
 
-      max-substitution-jobs = 128;
       fallback = true; # Fall back to local builds if a binary cache substituter cannot be reached.
     };
 
