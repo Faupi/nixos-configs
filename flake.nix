@@ -104,7 +104,15 @@
       inputs = patcher.patch {
         inherit unpatchedInputs;
         flakePath = ./.;
-        patchSpec = { };
+        patchSpec = {
+          mangowm.patches = [
+            (patcher.fetchpatch {
+              name = "fix: clip capture shield only against regular windows";
+              url = "https://github.com/mangowm/mango/compare/main...Faupi:mango:fix/overlay-shield.diff";
+              hash = "sha256-U+LQTePCD2SCBkruQHQ7uFE4errwEtWLi5u5cGnV5JA=";
+            })
+          ];
+        };
       };
     in
     import ./flake-outputs.nix inputs;
