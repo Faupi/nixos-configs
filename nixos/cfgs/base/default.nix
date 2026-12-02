@@ -97,10 +97,10 @@ in
 
   # Semi-strict journal spam prevention
   # mainly here to stop some majorly-errored services from hanging up the system
-  services.journald.extraConfig = ''
-    RateLimitIntervalSec=30s
-    RateLimitBurst=1500
-  '';
+  services.journald.settings.Journal = {
+    RateLimitIntervalSec = "30s";
+    RateLimitBurst = 1500;
+  };
 
   zramSwap = {
     enable = true;

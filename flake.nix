@@ -17,7 +17,7 @@
 
 
     #region Core 
-    nixpkgs.url = "https://channels.nixos.org/nixos-26.05/nixexprs.tar.xz";
+    nixpkgs.url = "https://channels.nixos.org/nixos-26.11/nixexprs.tar.xz";
     nixpkgs-unstable.url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.xz";
     nixpkgs-bleeding.url = "github:NixOS/nixpkgs/master";
     nur.url = "github:nix-community/NUR";
@@ -28,7 +28,7 @@
     };
 
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     #endregion
@@ -104,7 +104,15 @@
       inputs = patcher.patch {
         inherit unpatchedInputs;
         flakePath = ./.;
-        patchSpec = { };
+        patchSpec = {
+          mangowm.patches = [
+            (patcher.fetchpatch {
+              name = "fix: clip capture shield only against regular windows";
+              url = "https://github.com/mangowm/mango/compare/main...Faupi:mango:fix/overlay-shield.diff";
+              hash = "sha256-U+LQTePCD2SCBkruQHQ7uFE4errwEtWLi5u5cGnV5JA=";
+            })
+          ];
+        };
       };
     in
     import ./flake-outputs.nix inputs;

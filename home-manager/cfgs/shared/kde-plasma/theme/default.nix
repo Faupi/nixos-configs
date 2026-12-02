@@ -46,6 +46,7 @@ in
       ];
 
       home.pointerCursor = {
+        enable = true;
         package = pkgs.kdePackages.breeze;
         name = cursorTheme;
         size = cursorSize;

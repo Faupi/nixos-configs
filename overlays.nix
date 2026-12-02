@@ -45,5 +45,24 @@ in
         zen-browser = inputs.zen-browser.packages.${system}.default;
         wivrn-connection-manager = inputs.wivrn-connection-manager.packages.${system}.default;
       }
+
+      {
+        # wlr-utils currently TRIES to get fontconfig fonts, but fails. Could be worked around with a local config with font-path, but it's better to directly load the library in a wrapper.
+        wlr-utils = prev.wlr-utils.overrideAttrs (old: {
+          nativeBuildInputs = (old.nativeBuildInputs or [ ])
+            ++ [ final.makeWrapper ];
+
+          postFixup = (old.postFixup or "") + ''
+            for bin in $out/bin/*; do
+              if [ -f "$bin" ] && [ -x "$bin" ]; then
+                wrapProgram "$bin" \
+                  --prefix LD_LIBRARY_PATH : ${
+                    final.lib.makeLibraryPath [ final.fontconfig ]
+                  }
+              fi
+            done
+          '';
+        });
+      }
     ];
 }

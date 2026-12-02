@@ -13,26 +13,28 @@ vscode-utils.buildVscodeExtension rec {
   vscodeExtUniqueId = "${vscodeExtPublisher}.${vscodeExtName}";
 
   pname = "${vscodeExtPublisher}.${vscodeExtName}";
-  version = "unstable-20250421";
+  version = "unstable-20260905";
 
   src = fetchFromGitHub {
     owner = "BeardedBear";
     repo = "bearded-theme";
-    rev = "65734e8f2e36fb825e3c6ecaf900777bc1322f73";
-    hash = "sha256-AVYJxtBfAq2i7EXUUgExvw3ozZz0iLzjks9OS4rhmHg=";
+    rev = "d7fe40e1977589849ab81cba0d4301c9f4396493";
+    hash = "sha256-XIS0UAyoJiTKkO4MFU19GBXFoDq45KMwERErKfxspzw=";
   };
+
   npmDeps = fetchNpmDeps {
     inherit src;
-    hash = "sha256-4wN6K69GMXHA9ep9VMmzrV1hInbh7+UEH7hmFPPWCpg=";
+    hash = "sha256-P3vzxEvlgMmf9E9QWOjprAkbgVaElPux5auOL21cZxo=";
   };
 
   nativeBuildInputs = [
     nodejs
     npmHooks.npmConfigHook
     pkg-config
-
-    # for node-gyp
     python3
+  ];
+
+  buildInputs = [
     libsecret
   ];
 
