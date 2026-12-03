@@ -81,13 +81,6 @@ in
           custom_palette = true;
           standard_dialogs = "xdgdesktopportal";
         };
-
-        Fonts = {
-          # Push thin weight, as "Regular" is even lighter than Thin, making it impossible to read.
-          # NOTE: Only some apps really resolve weight on their own and pick the right one, so this is pretty necessary.
-          # NOTE: Double quotation is required.
-          general = "\"Outfit,12,-1,5,25,0,0,0,0,0\"";
-        };
       };
       qt5ctSettings = recursiveUpdate qt6ctSettings {
         Appearance.color_scheme_path = "${config.home.homeDirectory}/.config/qt5ct/colors/matugen.conf";
