@@ -27,6 +27,7 @@
   };
 
   gtk.font = {
+    # NOTE: Normally is set to sans-serif, and works for GTK and everything BESIDES chromium. Updating 26.05->26.11 somehow breaks fontconfig integration in chromium. So that's why Outfit is set here again.
     name = "Outfit";
     size = 12;
   };
