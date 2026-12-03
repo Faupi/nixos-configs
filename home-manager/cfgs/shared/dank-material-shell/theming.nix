@@ -69,7 +69,7 @@ in
       };
     };
 
-    qt = rec {
+    qt = {
       enable = true;
       # style.name = config.gtk.theme.name; # qtct should be taking care of this
       platformTheme.name = "qtct";
@@ -82,7 +82,7 @@ in
           standard_dialogs = "xdgdesktopportal";
         };
       };
-      qt5ctSettings = recursiveUpdate qt6ctSettings {
+      qt5ctSettings = recursiveUpdate config.qt.qt6ctSettings {
         Appearance.color_scheme_path = "${config.home.homeDirectory}/.config/qt5ct/colors/matugen.conf";
       };
 
