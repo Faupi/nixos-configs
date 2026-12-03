@@ -25,4 +25,9 @@
       monospace = [ "Cascadia Mono NF SemiBold" ];
     };
   };
+
+  gtk.font = {
+    name = "Outfit";
+    size = 10;
+  };
 }
