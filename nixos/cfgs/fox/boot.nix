@@ -1,6 +1,6 @@
 { pkgs, ... }: {
   boot = {
-    kernelPackages = pkgs.unstable.linuxPackages_latest; # Always the latest kernel
+    kernelPackages = pkgs.stable.linuxPackages_latest; # Always the latest kernel
     # extraModulePackages = with config.boot.kernelPackages; [];
 
     initrd.availableKernelModules = [
