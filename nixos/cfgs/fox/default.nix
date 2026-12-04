@@ -82,6 +82,7 @@ in
     flatpak.enable = true;
     fwupd.enable = true;
     power-profiles-daemon.enable = true;
+    openssh.enable = true;
   };
 
   # NOTE: Custom mode is causing thermal shutdowns now, I can't be fucking bothered to fix it anymore.
