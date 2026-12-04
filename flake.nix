@@ -105,6 +105,14 @@
         inherit unpatchedInputs;
         flakePath = ./.;
         patchSpec = {
+          jovian.patches = [
+            (patcher.fetchpatch {
+              name = "fix: remove pipewire arg on steam";
+              url = "https://github.com/Jovian-Experiments/Jovian-NixOS/compare/development...Faupi:remove-pipewire-arg.diff";
+              hash = "sha256-2wADJZiuN8ft6+V4vS4x6CqE7WIIueqOX43pOmOT/BQ=";
+            })
+          ];
+
           mangowm.patches = [
             (patcher.fetchpatch {
               name = "fix: clip capture shield only against regular windows";
