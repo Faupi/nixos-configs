@@ -1,6 +1,11 @@
-{ pkgs, ... }: {
+{ pkgs, lib, ... }: {
   boot = {
-    kernelPackages = pkgs.stable.linuxPackages_latest; # Always the latest kernel
+    # TODO: Maybe remove if https://github.com/CachyOS/linux-cachyos/issues/1194 passes through?
+    kernelPackages = pkgs.linuxKernel.packagesFor (pkgs.cachyosKernels.linux-cachyos-deckify.override {
+      structuredExtraConfig = {
+        AMD_PRIVATE_COLOR = lib.kernel.yes;
+      };
+    });
     # extraModulePackages = with config.boot.kernelPackages; [];
 
     initrd.availableKernelModules = [

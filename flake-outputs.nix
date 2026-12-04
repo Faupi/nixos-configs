@@ -94,6 +94,9 @@ in
       system = "x86_64-linux";
       sharedConfigs = import ./nixos/cfgs/fox/shared-configs.nix;
       targetNixpkgs = inputs.jovian.inputs.nixpkgs;
+      extraOverlays = [
+        self.overlays.cachyos-kernel
+      ];
       extraModules = [
         jovian.nixosModules.jovian # NOTE: Imports overlays too
         # nixosModules.decky
