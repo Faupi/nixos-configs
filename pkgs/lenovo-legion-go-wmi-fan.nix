@@ -1,6 +1,7 @@
-{ stdenv
+{ kernel ? null
+, kernelModuleMakeFlags ? [ ]
+, stdenv
 , fetchFromGitHub
-, kernel ? null
 , lib
 , gcc
 }:
@@ -18,22 +19,20 @@ stdenv.mkDerivation {
   nativeBuildInputs = kernel.moduleBuildDependencies ++ [ gcc ];
   env.CC = "${gcc}/bin/gcc";
 
-  makeFlags = [
+  makeFlags = kernelModuleMakeFlags ++ [
     "KERNELDIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
   ];
 
-  installPhase = /*sh*/ ''
-    runHook preInstall
+  installFlags = [
+    "-C"
+    "${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
+    "M=$(PWD)"
+    "INSTALL_MOD_PATH=${placeholder "out"}"
+    "INSTALL_MOD_DIR=extra"
+    "DEPMOD=true"
+  ];
 
-    # Define the target directory for the kernel module
-    MOD_DEST="$out/lib/modules/${kernel.modDirVersion}/extra"
-    mkdir -p "$MOD_DEST"
-      
-    # Copy the compiled module(s)
-    find . -name "*.ko" -exec cp {} "$MOD_DEST/" \;
-
-    runHook postInstall
-  '';
+  installTargets = [ "modules_install" ];
 
   meta = with lib; {
     description = "Lenovo Legion Go WMI Fan Control Driver";

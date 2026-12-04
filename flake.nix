@@ -17,7 +17,7 @@
 
 
     #region Core 
-    nixpkgs.url = "https://channels.nixos.org/nixos-26.11/nixexprs.tar.xz";
+    nixpkgs.url = "https://channels.nixos.org/nixos-26.11/nixexprs.tar.xz"; # Tracks nixos-{version} branch on nixpkgs github
     nixpkgs-unstable.url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.xz";
     nixpkgs-bleeding.url = "github:NixOS/nixpkgs/master";
     nur.url = "github:nix-community/NUR";
@@ -47,7 +47,7 @@
     };
 
     mangowm = {
-      url = "github:mangowm/mango";
+      url = "github:mangowm/mango/311bbcdb9a91e3f9086046ea8915570cafdb2150"; # Locked for new shield version that was later reverted - see patches below
       inputs.nixpkgs.follows = "nixpkgs";
     };
 

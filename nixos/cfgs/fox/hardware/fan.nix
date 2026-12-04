@@ -48,7 +48,7 @@ in
   boot = {
     extraModulePackages = [
       (pkgs.lenovo-legion-go-wmi-fan.override {
-        inherit (config.boot.kernelPackages) kernel;
+        inherit (config.boot.kernelPackages) kernel kernelModuleMakeFlags;
         gcc = pkgs.gcc16;
       })
     ];
