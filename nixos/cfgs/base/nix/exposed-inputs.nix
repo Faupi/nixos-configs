@@ -1,8 +1,12 @@
-{ inputs, lib, ... }:
+{ inputs, lib, config, ... }:
 
 let
   channels = {
-    nixpkgs = inputs.nixpkgs;
+    # Take the actual nixpkgs the system was built with (what called nixosSystem under the flake)
+    nixpkgs = config.nixpkgs.flake.source;
+
+    # Specific extra channels
+    stable = inputs.nixpkgs;
     unstable = inputs.nixpkgs-unstable;
     bleeding = inputs.nixpkgs-bleeding;
   };
@@ -15,7 +19,7 @@ let
 
   channelRegistry = lib.mapAttrs
     (_: input: { flake = input; })
-    channels;
+    (removeAttrs channels [ "nixpkgs" ]); # NixOS already manages its own nixpkgs registry
 
   overlayEntries = lib.concatStringsSep "\n"
     (lib.mapAttrsToList
@@ -32,7 +36,7 @@ in
   nix = {
     nixPath = channelNixPath ++ [
       "nixpkgs-overlays=/etc/nixpkgs/overlays"
-      "nixos-system=${toString inputs.nixpkgs}/nixos" # Only for compatibility with nixos-rebuild
+      "nixos-system=${toString channels.nixpkgs}/nixos"
     ];
 
     registry = channelRegistry;
