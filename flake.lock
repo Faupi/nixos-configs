@@ -281,11 +281,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796324646,
-        "narHash": "sha256-mGPF1HOHcI7GUfLWdUrYz8nVeai/8zoMj1U+/1FooEo=",
+        "lastModified": 1796378089,
+        "narHash": "sha256-nP7rBolZievgHs4qK1NIKl63v3yCdqBzzBuwlgLRuFc=",
         "owner": "wamserma",
         "repo": "flake-programs-sqlite",
-        "rev": "551c21e24fb72f3e5d73487aae80a2438be9270f",
+        "rev": "041c6eee3b866ac423e73b47f37edbe878d21641",
         "type": "github"
       },
       "original": {
@@ -565,11 +565,11 @@
     },
     "nixpkgs-bleeding": {
       "locked": {
-        "lastModified": 1796373023,
-        "narHash": "sha256-3+1LVwyi5HdEkV25llDzJ7SpNcMelHDvkPyqWmNYkkY=",
+        "lastModified": 1796379982,
+        "narHash": "sha256-/7xqgn4nJ2CT4ItYytUbus3eO0x8Xm0kOTdgNWuWzl8=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "f104b638f5c69e0a1fe5deefb714c841d9aaf1d5",
+        "rev": "09ba23307e32427c4402a604f957655d7c26dbe0",
         "type": "github"
       },
       "original": {
@@ -764,11 +764,11 @@
         "nixpkgs": "nixpkgs_7"
       },
       "locked": {
-        "lastModified": 1796372028,
-        "narHash": "sha256-Hm36yqjuT7ooVokLT9Mv3REAYQ5cOdP/h6+evuWgM0g=",
+        "lastModified": 1796380670,
+        "narHash": "sha256-l57+jGoydkQ+gS9yEdaJIvezlcZbeftnGqM61OA79LY=",
         "owner": "nix-community",
         "repo": "NUR",
-        "rev": "e2be9e19a2638be9c6b1bc16d8d814886b780485",
+        "rev": "56c99be77e6917f5641aa571ac2e1e5c5a5ecfa3",
         "type": "github"
       },
       "original": {
