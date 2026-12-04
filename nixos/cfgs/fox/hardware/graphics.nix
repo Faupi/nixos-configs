@@ -2,7 +2,7 @@
   boot = {
     kernelParams = [
       "video=eDP-1:panel_orientation=left_side_up" # Screen orientation
-      "amdgpu.sg_display=0" # Disable scatter/gather - fixes white screen flashes https://www.phoronix.com/news/AMD-Scatter-Gather-Re-Enabled
+      # NOTE: Leave "amdgpu.sg_display=0" - used to fix white screen flashes https://www.phoronix.com/news/AMD-Scatter-Gather-Re-Enabled, but has been fixed and instead this option causes framebuffer ENOMEM issues if added.
       # NOTE: GPU recovery is enabled globally on flake
     ];
   };
