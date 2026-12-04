@@ -1,4 +1,4 @@
-{ config, ... }:
+{ config, pkgs, ... }:
 {
   nix.gc = {
     automatic = true;
@@ -36,6 +36,7 @@
   # https://nix.dev/tutorials/nixos/binary-cache-setup.html
   services.nix-serve = {
     enable = true;
+    package = pkgs.nix-serve-ng; # TODO: Switch back to default when https://github.com/NixOS/nixpkgs/issues/596437 is resolved
     port = 5200;
     openFirewall = true;
     secretKeyFile = "/etc/nixos/cache-priv-key.pem";
