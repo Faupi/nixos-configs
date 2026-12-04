@@ -69,10 +69,10 @@ for config in $configs; do
 
     details=$(grep -Ei \
       'error:|fatal:|failed|failure|timed out|timeout|killed by signal|interrupted|hash mismatch|HTTP [45][0-9][0-9]' \
-      "$logFile" | tail -n 3 || true)
+      "$logFile" | grep -Ev 'ERROR:nix_fast_build' | tail -n 3 || true)
 
     if [ -z "$details" ]; then
-      details=$(tail -n 3 "$logFile")
+      details=$(grep -Ev 'ERROR:nix_fast_build' "$logFile" | tail -n 3 || true)
     fi
 
     errorDetails["$config"]="$details"
@@ -85,20 +85,14 @@ echo "NixOS prebuild summary"
 echo "Finished at: $(date)"
 echo "Total:   $(printf '%s\n' "$configs" | wc -l)"
 echo "Passed:  ${#succeeded[@]}"
-echo "Failed:  ${#failed[@]}"
-echo "Logs:    $runLogDir"
-echo "========================================"
 
 if [ "${#succeeded[@]}" -gt 0 ]; then
-  echo
-  echo "Successful configurations:"
   printf '  ✅ %s\n' "${succeeded[@]}"
 fi
 
-if [ "${#failed[@]}" -gt 0 ]; then
-  echo
-  echo "Failed configurations:"
+echo "Failed:  ${#failed[@]}"
 
+if [ "${#failed[@]}" -gt 0 ]; then
   for config in "${failed[@]}"; do
     echo
     echo "  ❌ $config (exit ${exitCodes[$config]})"
@@ -112,7 +106,8 @@ if [ "${#failed[@]}" -gt 0 ]; then
 fi
 
 echo
-echo "Full logs: $runLogDir"
+echo "Logs:    $runLogDir"
+echo "========================================"
 
 if [ "${#failed[@]}" -gt 0 ]; then
   exit 1
