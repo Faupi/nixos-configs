@@ -118,6 +118,9 @@ in
     programs = {
       # Allow recording region selection without authentication
       gpu-screen-recorder.enable = true;
+
+      # IMPORTANT: Might not always be needed, but sometimes HM user activation can fail without it. Thanks gnome.
+      dconf.enable = true;
     };
 
     environment = {
