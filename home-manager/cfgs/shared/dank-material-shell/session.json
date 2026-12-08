@@ -1,7 +1,16 @@
 {
-  "wallpaperPath": "/nix/store/s92w3k7fbllphpdaby06i5fj3av0q6l1-fox-wallpaper-2560x1440.png",
+  "wallpaperPath": "/nix/store/4fqwzz4rsm6irnganig4ya94lhgsvs91-fox-wallpaper-2560x1440.png",
   "weatherLocation": "",
-  "changelogSeenVersion": "1.7",
+  "desktopWidgetInstancePositions": {
+    "lock_clock": {
+      "_synced": {
+        "x": 0,
+        "y": -0.1040283203125,
+        "anchorX": "center",
+        "anchorY": "center"
+      }
+    }
+  },
   "dockPins": {
     "dock": []
   },
@@ -9,9 +18,7 @@
   "lastPlayerIdentity": "Spotify",
   "hiddenOutputDeviceNames": ["easyeffects_sink"],
   "hiddenInputDeviceNames": ["easyeffects_source"],
-  "niriOutputSettings": {
-    "eDP-1": {}
-  },
-  "niriOverviewLastMode": "all",
+  "launcherLastQuery": "vsc",
+  "launcherQueryHistory": [],
   "configVersion": 7
 }

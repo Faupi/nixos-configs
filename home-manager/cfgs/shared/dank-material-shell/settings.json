@@ -155,7 +155,7 @@
     }
   ],
   "currentThemeName": "custom",
-  "customThemeFile": "/home/faupi/dms-extracted-theme.json",
+  "customThemeFile": "/nix/store/lb21x6grv6wizyyzf7h3pwzvaylyb78b-theme.json",
   "registryThemeVariants": {
     "amoledBlack": {
       "dark": {
@@ -394,6 +394,7 @@
   ],
   "centeringMode": "geometric",
   "clockDateFormat": "dddd, MMMM d",
+  "greeterFollowLockScreen": true,
   "spotlightSectionViewModes": {
     "apps": "list"
   },
