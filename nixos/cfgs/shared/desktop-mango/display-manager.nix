@@ -14,8 +14,6 @@ in
   };
 
   config = mkIf (cfg.enable && cfg.displayManager.enable) {
-    programs.sway.enable = true;
-
     services.displayManager = {
       enable = true;
       defaultSession = "mango-uwsm";
@@ -24,7 +22,7 @@ in
       dux-greeter = {
         enable = true;
         # Leave package and quickshell default - does not play well with dms flake!
-        compositor.name = "sway"; # Switch to mangowc
+        compositor.name = "mangowc";
         configHome = cfg.displayManager.userConfigHome;
       };
     };
