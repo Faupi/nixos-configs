@@ -6,6 +6,7 @@ in
   imports = [
     ./auto-upgrade.nix
     ./boot.nix
+    ./fonts.nix
     ./hardware.nix
     ./home-manager.nix
     ./input.nix

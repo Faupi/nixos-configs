@@ -1,30 +1,11 @@
-{ pkgs, ... }: {
-  home.packages = with pkgs; [
-    ibm-plex
-    (google-fonts.override {
-      fonts = [ "Outfit" ];
-    })
-    twitter-color-emoji
-    cascadia-code
-  ];
+{ pkgs, fop-utils, ... }:
+let
+  fonts = import "${fop-utils.paths.shared}/fonts.nix";
+in
+{
+  home.packages = fonts.packages pkgs;
 
-  fonts.fontconfig = {
-    enable = true;
-    defaultFonts = {
-      serif = [
-        "IBM Plex Serif"
-        "Cascadia Code NF"
-        "Twitter Color Emoji"
-      ];
-      sansSerif = [
-        "Outfit"
-        "Cascadia Code NF"
-        "Twitter Color Emoji"
-      ];
-      emoji = [ "Twitter Color Emoji" ];
-      monospace = [ "Cascadia Mono NF SemiBold" ];
-    };
-  };
+  fonts.fontconfig = fonts.fonts.fontconfig;
 
   gtk.font = {
     # NOTE: Normally is set to sans-serif, and works for GTK and everything BESIDES chromium. Updating 26.05->26.11 somehow breaks fontconfig integration in chromium. So that's why Outfit is set here again.
