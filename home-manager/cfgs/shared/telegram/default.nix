@@ -24,9 +24,9 @@ in
         Context = {
           sockets = [
             "wayland"
+            "pulseaudio"
             "!x11"
             "!fallback-x11"
-            "!pulseaudio"
           ];
 
           devices = [
