@@ -41,25 +41,40 @@ in
           "app.zen_browser.zen"
         ];
 
-        overrides.settings."app.zen_browser.zen" = {
-          Context.filesystems = [
-            # Core
-            "${config.home.homeDirectory}/.zen"
-            "xdg-download"
+        overrides.settings."app.zen_browser.zen" = fop-utils.recursiveMerge [
+          config.services.flatpak.baseOverride
 
-            # Nix-managed extensions + configs
-            "/nix/store:ro"
+          {
+            Context = {
+              devices = [ "dri" ];
+              shared = [ "network" ];
 
-            # Theming
-            "xdg-config/dms:ro" # Matugen via dux-shell
-            "xdg-config/gtk-3.0:ro"
-            "xdg-config/gtk-4.0:ro"
+              filesystems = [
+                # Core
+                "${config.home.homeDirectory}/.zen"
+                "xdg-download"
 
-            # Icons (downloads, etc)
-            "xdg-data/icons:ro"
-            "${config.home.profileDirectory}/share/icons:ro"
-          ];
-        };
+                # Nix-managed extensions + configs
+                # TODO: Iterate profiles, add extension paths
+                "/nix/store:ro"
+
+                # Theming
+                "xdg-config/dms:ro" # Matugen via dux-shell
+                "xdg-config/gtk-3.0:ro"
+                "xdg-config/gtk-4.0:ro"
+
+                # Icons (downloads, etc)
+                "xdg-data/icons:ro"
+                "${config.home.profileDirectory}/share/icons:ro"
+              ];
+            };
+
+            "System Bus Policy" = {
+              "org.freedesktop.NetworkManager" = "none";
+              "org.freedesktop.Avahi" = "none";
+            };
+          }
+        ];
       };
     })
 

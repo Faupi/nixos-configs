@@ -1,4 +1,4 @@
-{ config, lib, inputs, ... }:
+{ config, lib, inputs, fop-utils, ... }:
 let
   inherit (lib) mkEnableOption mkIf;
   cfg = config.flake-configs.telegram;
@@ -20,41 +20,32 @@ in
         "org.telegram.desktop"
       ];
 
-      overrides.settings."org.telegram.desktop" = {
-        Context = {
-          sockets = [
-            "wayland"
-            "pulseaudio"
-            "!x11"
-            "!fallback-x11"
-          ];
+      overrides.settings."org.telegram.desktop" = fop-utils.recursiveMerge [
+        config.services.flatpak.baseOverride
 
-          devices = [
-            "!all"
-            "dri"
-          ];
+        {
+          Context = {
+            devices = [ "dri" ];
+            shared = [ "network" ];
+          };
 
-          shared = [
-            "!ipc"
-          ];
-        };
+          "Session Bus Policy" = {
+            "org.kde.StatusNotifierWatcher" = "talk";
+            "org.freedesktop.Notifications" = "talk";
 
-        "Session Bus Policy" = {
-          "org.kde.StatusNotifierWatcher" = "talk";
-          "org.freedesktop.Notifications" = "talk";
+            "org.gnome.Mutter.IdleMonitor" = "none";
+            "com.canonical.AppMenu.Registrar" = "none";
+            "org.ayatana.indicator.application" = "none";
+            "com.canonical.indicator.application" = "none";
+            "org.sigxcpu.Feedback" = "none";
+          };
 
-          "org.gnome.Mutter.IdleMonitor" = "none";
-          "com.canonical.AppMenu.Registrar" = "none";
-          "org.ayatana.indicator.application" = "none";
-          "com.canonical.indicator.application" = "none";
-          "org.sigxcpu.Feedback" = "none";
-        };
-
-        "System Bus Policy" = {
-          "org.freedesktop.login1" = "none";
-          "org.bluez" = "none";
-        };
-      };
+          "System Bus Policy" = {
+            "org.freedesktop.login1" = "none";
+            "org.bluez" = "none";
+          };
+        }
+      ];
     };
   };
 }
