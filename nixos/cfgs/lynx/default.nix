@@ -52,7 +52,11 @@ in
       enable = true;
       extest.enable = false;
 
-      package = pkgs.steamWithMillennium;
+      package = pkgs.steamWithMillennium.override (old: {
+        extraEnv = {
+          MANGOHUD = true;
+        };
+      });
 
       extraPackages = with pkgs; [
         steamtinkerlaunch

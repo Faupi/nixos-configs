@@ -17,7 +17,6 @@
       # ];
       # Flags implied by enabling above
       ENABLE_LAYER_MESA_ANTI_LAG = 1; # Improves latency (mesa 25.3+)
-      MANGOHUD = 1;
     };
     systemPackages = with pkgs; [
       amdgpu_top
