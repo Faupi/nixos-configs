@@ -7,7 +7,6 @@
   konsole.enable = true;
   prusa-slicer.enable = true;
   telegram.enable = true;
-  unityhub.enable = true;
 
   dolphin = {
     enable = true;

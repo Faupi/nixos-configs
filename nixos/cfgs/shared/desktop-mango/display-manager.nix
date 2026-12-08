@@ -22,7 +22,7 @@ in
       dux-greeter = {
         enable = true;
         # Leave package and quickshell default - does not play well with dms flake!
-        compositor.name = "mangowc";
+        compositor.name = "mango";
         configHome = cfg.displayManager.userConfigHome;
       };
     };

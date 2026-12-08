@@ -47,7 +47,7 @@
     };
 
     mangowm = {
-      url = "github:mangowm/mango/311bbcdb9a91e3f9086046ea8915570cafdb2150"; # Locked for new shield version that was later reverted - see patches below
+      url = "github:mangowm/mango";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -98,6 +98,14 @@
         inherit unpatchedInputs;
         flakePath = ./.;
         patchSpec = {
+          nixpkgs.patches = [
+            (patcher.fetchpatch {
+              name = "nixos/dux-greeter: fix mango reference in dux-greeter";
+              url = "https://github.com/Faupi/nixpkgs/commit/a50b3f82727f5836b2c2a9a3dda2ffa2248cbd74.diff";
+              hash = "sha256-EGwhAaWLtibG5y+kD87xFc0HjiT56zb/uQaxGd/KemI=";
+            })
+          ];
+
           jovian.patches = [
             (patcher.fetchpatch {
               name = "fix: remove pipewire arg on steam";
@@ -107,6 +115,12 @@
           ];
 
           mangowm.patches = [
+            (patcher.fetchpatch {
+              name = "revert shield revert - use new shield handling";
+              url = "https://github.com/mangowm/mango/compare/main...Faupi:mango:revert-shield-revert.diff";
+              hash = "sha256-NSRjKtni2TdDh1Rcd6CFiiTJ4KNcR8XGCustD7O1rkA=";
+            })
+
             (patcher.fetchpatch {
               name = "fix: clip capture shield only against regular windows";
               url = "https://github.com/mangowm/mango/compare/main...Faupi:mango:fix/overlay-shield.diff";
