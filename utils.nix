@@ -4,10 +4,18 @@
 with lib;
 rec {
   # Pointers to important locations
-  configsPath = ./nixos/cfgs;
-  homeConfigsPath = ./home-manager/cfgs;
-  homeSharedConfigsPath = ./home-manager/cfgs/shared;
-  assetsPath = ./assets;
+  paths = {
+    nixosModules = ./nixos/modules;
+    nixosConfigs = ./nixos/cfgs;
+    nixosSharedConfigs = ./nixos/cfgs/shared;
+
+    homeModules = ./home-manager/modules;
+    homeConfigs = ./home-manager/cfgs;
+    homeSharedConfigs = ./home-manager/cfgs/shared;
+
+    shared = ./shared;
+    assets = ./assets;
+  };
 
   # Recursively merges lists of attrsets
   # https://stackoverflow.com/a/54505212

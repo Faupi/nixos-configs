@@ -6,8 +6,8 @@
 , ...
 }:
 rec {
-  nixosModules = (import ./nixos/modules { inherit lib; });
-  nixosConfigs = (import ./nixos/cfgs { inherit lib; });
+  nixosModules = (import fop-utils.paths.nixosModules { inherit lib; });
+  nixosConfigs = (import fop-utils.paths.nixosConfigs { inherit lib; });
   nixosSharedConfigModules = {
     _1password = nixosConfigs.shared._1password;
     ananicy = nixosConfigs.shared.ananicy;
@@ -24,8 +24,8 @@ rec {
     vr = nixosConfigs.shared.vr;
   };
 
-  homeManagerModules = (import ./home-manager/modules { inherit lib; });
-  homeManagerConfigs = (import ./home-manager/cfgs { inherit lib; });
+  homeManagerModules = (import fop-utils.paths.homeModules { inherit lib; });
+  homeManagerConfigs = (import fop-utils.paths.homeConfigs { inherit lib; });
   homeManagerSharedConfigModules = {
     blender = homeManagerConfigs.shared.blender;
     clipboard-actions = homeManagerConfigs.shared.clipboard-actions;

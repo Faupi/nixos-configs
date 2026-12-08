@@ -25,7 +25,7 @@ in
       programs.zen-browser = {
         enable = true;
         profiles = mkDefault {
-          ${cfg.firefoxProfileName} = (import "${fop-utils.homeSharedConfigsPath}/firefox-profiles/${cfg.firefoxProfileName}.nix" args) // { isDefault = true; };
+          ${cfg.firefoxProfileName} = (import "${fop-utils.paths.homeSharedConfigs}/firefox-profiles/${cfg.firefoxProfileName}.nix" args) // { isDefault = true; };
         };
       };
     }

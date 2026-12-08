@@ -126,7 +126,7 @@ in
           isLightMode = false;
 
           wallpaperPath = fop-utils.rasterizeSVG pkgs {
-            svg = "${fop-utils.assetsPath}/fox-wallpaper.svg";
+            svg = "${fop-utils.paths.assets}/fox-wallpaper.svg";
             width = 2560;
             height = 1440;
           };

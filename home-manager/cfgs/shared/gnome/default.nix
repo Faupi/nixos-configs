@@ -3,7 +3,7 @@ let
   inherit (lib) hm mkEnableOption mkIf mkMerge mkForce;
 
   cfg = config.flake-configs.gnome;
-  wallpaperSrc = "${fop-utils.assetsPath}/fox-wallpaper.svg";
+  wallpaperSrc = "${fop-utils.paths.assets}/fox-wallpaper.svg";
   wallpaperRelPath = "backgrounds/plasma-wallpaper.svg";
   wallpaperUri = "file://${config.xdg.dataHome}/${wallpaperRelPath}";
 
