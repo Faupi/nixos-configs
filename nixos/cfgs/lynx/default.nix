@@ -52,15 +52,7 @@ in
       enable = true;
       extest.enable = false;
 
-      # Match Millennium to Steam libraries to avoid symbol mismatch crashes
-      package = pkgs.millennium-steam.override {
-        millennium = pkgs.millennium.override (old: {
-          stdenv = pkgs.gcc15Stdenv;
-          pkgsi686Linux = old.pkgsi686Linux // {
-            stdenv = pkgs.pkgsi686Linux.gcc15Stdenv;
-          };
-        });
-      };
+      package = pkgs.steamWithMillennium;
 
       extraPackages = with pkgs; [
         steamtinkerlaunch

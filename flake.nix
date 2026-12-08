@@ -82,13 +82,6 @@
     # Steamdeck components
     jovian.url = "github:Jovian-Experiments/Jovian-NixOS";
 
-    # Steam plugin+theme loader
-    millennium = {
-      # TODO: Switch to official flake once https://github.com/SteamClientHomebrew/Millennium/issues/934 is resolved. Cannot patch due to flake path diff.
-      url = "github:Faupi/Millennium";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     # Utility for managing WiVRn sessions with hooks
     wivrn-connection-manager = {
       url = "github:Kirottu/wivrn-connection-manager";
