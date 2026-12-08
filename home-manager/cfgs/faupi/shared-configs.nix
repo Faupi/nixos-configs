@@ -2,10 +2,11 @@
   blender.enable = true;
   clipboard-actions.enable = true;
   command-not-found.enable = true;
-  easyeffects.enable = true;
   dank-material-shell.enable = true;
+  easyeffects.enable = true;
   konsole.enable = true;
   prusa-slicer.enable = true;
+  telegram.enable = true;
   unityhub.enable = true;
 
   dolphin = {

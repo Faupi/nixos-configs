@@ -43,6 +43,7 @@ rec {
     spotify = homeManagerConfigs.shared.spotify;
     syncDesktopItems = homeManagerConfigs.shared.syncDesktopItems;
     teams = homeManagerConfigs.shared.teams;
+    telegram = homeManagerConfigs.shared.telegram;
     touchegg = homeManagerConfigs.shared.touchegg;
     unityhub = homeManagerConfigs.shared.unityhub;
     vivaldi = homeManagerConfigs.shared.vivaldi;

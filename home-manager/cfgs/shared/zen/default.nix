@@ -41,8 +41,8 @@ in
           "app.zen_browser.zen"
         ];
 
-        overrides.settings = {
-          "app.zen_browser.zen".Context.filesystems = [
+        overrides.settings."app.zen_browser.zen" = {
+          Context.filesystems = [
             # Core
             "${config.home.homeDirectory}/.zen"
             "xdg-download"

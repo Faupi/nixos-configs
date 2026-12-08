@@ -8,8 +8,6 @@ in
   ];
 
   home.packages = with pkgs; [
-    telegram-desktop
-
     winetricks
     wineWow64Packages.waylandFull
 
