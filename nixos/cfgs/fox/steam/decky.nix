@@ -98,11 +98,6 @@
             "Lift Hero" = "10";
           };
         };
-
-        "QAM Select bar right-hand Side" = {
-          enable = true;
-          src = pkgs.decky.themes.qam-right-side;
-        };
       };
   };
 }
