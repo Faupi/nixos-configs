@@ -6,7 +6,7 @@
     enable = true;
     user = "decky";
     stateDir = "/var/lib/decky-loader";
-    package = with pkgs; decky-loader;
+    package = pkgs.jovianPackages.decky-loader;
 
     extraPackages = with pkgs; [
       # Generic packages
@@ -34,9 +34,9 @@
         };
       };
 
-      "moondeck" = {
-        src = pkgs.decky.plugins.moondeck;
-      };
+      # "moondeck" = {
+      #   src = pkgs.decky.plugins.moondeck;
+      # };
 
       "playcount" = {
         src = pkgs.decky.plugins.playcount;

@@ -99,7 +99,7 @@ in
       ];
       extraModules = [
         jovian.nixosModules.jovian # NOTE: Imports overlays too
-        # nixosModules.decky
+        nixosModules.decky
         nixosModules.ntsync
       ];
     })
