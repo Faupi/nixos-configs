@@ -1,6 +1,7 @@
 { config, lib, pkgs, fop-utils, homeManagerModules, ... }:
-with lib;
 let
+  inherit (lib) mkEnableOption mkOption types flip mapAttrsToList mkIf mapAttrs;
+
   cfg = config.jovian.decky-loader;
   jsonFormat = pkgs.formats.json { };
 in
@@ -31,7 +32,7 @@ in
           config = mkOption {
             description = "Configuration of the theme, normally in JSON";
             type = jsonFormat.type;
-            default = null;
+            default = { };
           };
         };
       };
