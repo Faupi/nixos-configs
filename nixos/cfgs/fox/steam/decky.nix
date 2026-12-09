@@ -101,16 +101,7 @@
 
         "QAM Select bar right-hand Side" = {
           enable = true;
-          # NOTE: No repository source
-          src = pkgs.fetchzip {
-            url = "https://api.deckthemes.com/blobs/aa379060-5c4c-46c9-97d7-a494311d5f2a";
-            sha256 = "sha256-RsvEWaGU+TU1lQjXj1UwR9edEtoXTdfG/V4/pdl4uYI=";
-            stripRoot = true;
-            extension = "zip";
-          };
-          config = {
-            "No Friends" = "No";
-          };
+          src = pkgs.decky.themes.qam-right-side;
         };
       };
   };
