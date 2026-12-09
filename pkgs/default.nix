@@ -23,6 +23,7 @@ rec {
   nix-output-monitor-nerdfonts = callPackage ./nix-output-monitor-nerdfonts.nix { };
   openvpn3-indicator = callPackage ./openvpn3-indicator { };
   sddm-astronaut-faupi = callPackage ./sddm-astronaut-faupi.nix { };
+  suyu = callPackage ./suyu.nix { };
   vencord-midnight-theme = callPackage ./vencord-midnight-theme { };
   vivaldi-custom-js = callPackage ./vivaldi-custom-js { };
   vscode-file-nesting-config = callPackage ./vscode-file-nesting-config { };
