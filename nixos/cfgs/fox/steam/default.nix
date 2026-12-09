@@ -70,8 +70,10 @@ in
   # Sync gamescope-session Steam with our system one, so the same bwrap arguments apply
   nixpkgs.overlays = [
     (final: prev: {
-      gamescope-session = prev.gamescope-session.override {
-        steam = steamConfig.gamescope;
+      jovianPackages = prev.jovianPackages // {
+        gamescope-session = prev.jovianPackages.gamescope-session.override {
+          steam = steamConfig.gamescope;
+        };
       };
     })
   ];
