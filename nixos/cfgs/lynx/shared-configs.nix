@@ -9,7 +9,7 @@
     enable = true;
     displayManager = {
       enable = true;
-      userConfigHome = "/home/faupi";
+      configUser = "faupi";
     };
   };
 

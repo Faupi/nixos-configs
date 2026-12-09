@@ -8,7 +8,7 @@
     enable = true;
     displayManager = {
       enable = true;
-      userConfigHome = "/home/masp";
+      configUser = "masp";
     };
   };
 

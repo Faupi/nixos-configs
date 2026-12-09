@@ -6,9 +6,11 @@ in
   options.flake-configs.mango = {
     displayManager = {
       enable = mkEnableOption "DMS greeter displayManager config";
-      userConfigHome = lib.mkOption {
-        type = lib.types.path;
-        default = "/home/faupi"; # TODO: Main user
+      configUser = lib.mkOption {
+        type = lib.types.str;
+        description = "User whose configuration should be taken for dux-greeter";
+        example = "faupi";
+        # TODO: Main user as default
       };
     };
   };
@@ -20,15 +22,15 @@ in
 
       dux-greeter = {
         enable = true;
-        # Leave package and quickshell default - does not play well with dms flake!
+        # NOTE: Leave package and quickshell default - does not play well with dms flake!
         compositor.name = "mango";
-        configHome = cfg.displayManager.userConfigHome;
+        configHome = config.home-manager.users.${cfg.displayManager.configUser}.home.homeDirectory;
       };
     };
 
     # Inherit user's configuration
     environment.etc."mango/config.toml".source = (pkgs.formats.toml { }).generate "mango-config.toml" {
-      inherit (config.home-manager.users.faupi.wayland.windowManager.mango.settings) # TODO: Main user
+      inherit (config.home-manager.users.${cfg.displayManager.configUser}.wayland.windowManager.mango.settings)
         mouse_accel_profile
         mouse_accel_speed
         xkb_rules_layout
