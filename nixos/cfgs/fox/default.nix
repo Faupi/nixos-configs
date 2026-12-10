@@ -58,6 +58,7 @@ in
   environment.systemPackages = with pkgs; [
     kdePackages.partitionmanager
     ukmm
+    ryubing
     (fop-utils.wrapPkgBinary {
       inherit pkgs;
       package = pkgs.bleeding.teamspeak6-client;
