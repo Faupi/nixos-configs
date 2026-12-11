@@ -5,6 +5,7 @@
     pathsToLink = [
       "/share/zsh" # Auto-completion
     ];
+    enableAllTerminfo = true; # Terminal info for e.g. kitty
   };
   programs.command-not-found.enable = true;
   programs.zsh = {
