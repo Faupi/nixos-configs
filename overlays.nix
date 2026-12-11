@@ -63,6 +63,17 @@ in
             done
           '';
         });
+
+        xdg-desktop-portal = prev.xdg-desktop-portal.overrideAttrs (old: {
+          patches = (old.patches or [ ]) ++ [
+            # Fix FUSE mounts losing current working directory (for e.g. vscode) https://github.com/flatpak/xdg-desktop-portal/pull/2202
+            (prev.fetchpatch {
+              url = "https://github.com/flatpak/xdg-desktop-portal/commit/13efaf0.patch";
+              excludes = [ "tests/test_document_fuse_semantics.py" ]; # Extra test that the current version does not have
+              hash = "sha256-X4QAbuWtNnvAh5hTrqk+s1d3cU/e82ZDdT3nk2sEcOk=";
+            })
+          ];
+        });
       }
     ];
 }
