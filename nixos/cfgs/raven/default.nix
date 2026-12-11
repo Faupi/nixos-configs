@@ -15,8 +15,8 @@ in
     dates = "weekly";
   };
 
-  # Mobile device, do not try to build locally if it can get everything from build caches
-  system.autoUpgrade.flags = [ "--max-jobs=0" ];
+  # Mobile device, limit local builds if it can get everything from build caches
+  system.autoUpgrade.flags = [ "--max-jobs=1" ];
 
   services.resolved.enable = true; # Use systemd-resolved for DNS - needed for OpenVPN despite the setting (roll eyes)
   networking = {
