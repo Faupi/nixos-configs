@@ -87,7 +87,7 @@ in
         "_name" = "Mango window_rule definitions";
         # Scope the field rules to the window_rule list. The non-greedy match is
         # sufficient here because window rules are strings and do not contain `]`.
-        regex = ''\bwindow_rule\s*=\s*\[[\s\S]*?\]'';
+        regex = ''\bwindow_rule\s*=\s*(?:\blet\b\s+[\s\S]*?\s+\bin\b\s+)?\[[\s\S]*?\]'';
         regexFlag = "g";
         regexLimit = 1000;
 
