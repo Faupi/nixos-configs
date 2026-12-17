@@ -48,6 +48,13 @@
           "!/run/.heim_org.h5l.kcm-socket"
         ];
       };
+
+      "System Bus Policy" = {
+        "org.freedesktop.Flatpak" = "none"; # flatpak-spawn - arbitrary command execution on host
+        "org.freedesktop.NetworkManager" = "none"; # Not needed
+        "org.freedesktop.Avahi" = "none"; # Not needed, avahi DNS resolution is not tied to this anyway
+        "org.a11y.Bus" = "none"; # Not needed, accessibility support
+      };
     };
   };
 

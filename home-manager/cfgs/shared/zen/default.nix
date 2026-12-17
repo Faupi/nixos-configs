@@ -68,11 +68,6 @@ in
                 "${config.home.profileDirectory}/share/icons:ro"
               ];
             };
-
-            "System Bus Policy" = {
-              "org.freedesktop.NetworkManager" = "none";
-              "org.freedesktop.Avahi" = "none";
-            };
           }
         ];
       };
