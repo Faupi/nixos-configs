@@ -128,19 +128,19 @@
             })
           ];
 
-          mangowm.patches = [
-            (patcher.fetchpatch {
-              name = "revert shield revert - use new shield handling";
-              url = "https://github.com/mangowm/mango/compare/main...Faupi:mango:revert-shield-revert.diff";
-              hash = "sha256-NSRjKtni2TdDh1Rcd6CFiiTJ4KNcR8XGCustD7O1rkA=";
-            })
+          # mangowm.patches = [
+          #   (patcher.fetchpatch {
+          #     name = "revert shield revert - use new shield handling";
+          #     url = "https://github.com/mangowm/mango/compare/main...Faupi:mango:revert-shield-revert.diff";
+          #     hash = "sha256-NSRjKtni2TdDh1Rcd6CFiiTJ4KNcR8XGCustD7O1rkA=";
+          #   })
 
-            (patcher.fetchpatch {
-              name = "fix: clip capture shield only against regular windows";
-              url = "https://github.com/mangowm/mango/compare/main...Faupi:mango:fix/overlay-shield.diff";
-              hash = "sha256-U+LQTePCD2SCBkruQHQ7uFE4errwEtWLi5u5cGnV5JA=";
-            })
-          ];
+          #   (patcher.fetchpatch {
+          #     name = "fix: clip capture shield only against regular windows";
+          #     url = "https://github.com/mangowm/mango/compare/main...Faupi:mango:fix/overlay-shield.diff";
+          #     hash = "sha256-U+LQTePCD2SCBkruQHQ7uFE4errwEtWLi5u5cGnV5JA=";
+          #   })
+          # ];
         };
       };
     in
