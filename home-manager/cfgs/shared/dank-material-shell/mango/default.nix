@@ -10,6 +10,8 @@ in
   ]);
 
   config = mkIf cfg.enable {
+    xdg.configFile."mango/config.conf".mutable = true;
+
     wayland.windowManager.mango = {
       enable = true;
 
@@ -25,6 +27,10 @@ in
         warp_cursor = 0; # Warp cursor when focus changes with keyboard
         axis_bind_apply_timeout = 25; # Scroll cooldown
         float_full_to_top = 1; # Let floating windows show over fullscreen
+
+        # Keep scratchpads layouts across monitors
+        scratchpad_cross_monitor = 1;
+        special_tag_cross_monitor = 1;
 
         sync_obj_enable = 1; # Gaming
 
