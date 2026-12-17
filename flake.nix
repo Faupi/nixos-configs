@@ -31,6 +31,11 @@
       url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    hm-mutable-files = {
+      url = "github:komar007/hm-mutable-files";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     #endregion
 
 

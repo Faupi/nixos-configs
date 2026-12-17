@@ -77,10 +77,10 @@ rec {
             homeManagerConfigs.${name}
           ];
           sharedModules = [
-            homeManagerModules.mutability
             homeManagerModules.nixgl
             homeManagerModules.apparmor
             inputs.chaotic.homeManagerModules.default
+            inputs.hm-mutable-files.homeManagerModules.mutable-files
           ];
           sharedConfigModules = selectSharedConfigModules homeManagerSharedConfigModules sharedConfigs;
 
