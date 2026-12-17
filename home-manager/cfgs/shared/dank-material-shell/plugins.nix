@@ -1,4 +1,4 @@
-{ lib, cfg, pkgs, config, ... }:
+{ lib, cfg, pkgs, config, fop-utils, ... }:
 let
   inherit (lib) mkIf;
 in
@@ -32,8 +32,16 @@ in
     programs.dank-material-shell = {
       managePluginSettings = true;
       plugins = {
-        dankKDEConnect.enable = true;
         emojiLauncher.enable = true;
+
+        dankKDEConnect = {
+          enable = true;
+          settings = {
+            deviceImageMap = builtins.toJSON {
+              "094225ac_d123_4a78_b4f8_8098b60565c4" = "${fop-utils.paths.assets}/phone-256.png";
+            };
+          };
+        };
 
         calculator = {
           enable = true;
