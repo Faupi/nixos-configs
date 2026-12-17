@@ -20,7 +20,11 @@
     nixpkgs.url = "https://channels.nixos.org/nixos-26.11/nixexprs.tar.xz"; # Tracks nixos-{version} branch on nixpkgs github
     nixpkgs-unstable.url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.xz";
     nixpkgs-bleeding.url = "github:NixOS/nixpkgs/master";
-    nur.url = "github:nix-community/NUR";
+
+    nur = {
+      url = "github:nix-community/NUR";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     sops-nix = {
       url = "github:Mic92/sops-nix";
@@ -79,12 +83,17 @@
 
     #region Gaming 
     nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
-    playit.url = "github:pedorich-n/playit-nixos-module";
+
+    playit = {
+      url = "github:pedorich-n/playit-nixos-module";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
+    };
 
     # Bleeding edge packages with caches (e.g. Jovian Deck kernel)
     chaotic.url = "github:chaotic-cx/nyx/nyxpkgs-unstable";
 
     # Steamdeck components
+    # TODO: Apply pipewire arg patch locally, use module from chaotic
     jovian.url = "github:Jovian-Experiments/Jovian-NixOS";
 
     # Utility for managing WiVRn sessions with hooks
