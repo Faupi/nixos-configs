@@ -1,4 +1,4 @@
-{ config, lib, pkgs, fop-utils, homeManagerModules, ... }:
+{ config, lib, pkgs, fop-utils, inputs, ... }:
 let
   inherit (lib) mkEnableOption mkOption types flip mapAttrsToList mkIf mapAttrs;
 
@@ -94,7 +94,7 @@ in
       };
 
       home-manager.users.${user} = {
-        imports = [ homeManagerModules.mutability ];
+        imports = [ inputs.hm-mutable-files.homeManagerModules.mutable-files ];
 
         xdg.userDirs.createDirectories = false;
         home = {
