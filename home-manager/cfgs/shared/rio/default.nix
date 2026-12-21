@@ -34,6 +34,18 @@ in
           blinking-interval = 500;
         };
 
+        navigation = {
+          mode = "Tab";
+          hide-if-single = true;
+        };
+
+        notify-on-command-finish = {
+          when = "unfocused";
+          bell = false;
+          notify = true;
+          after = 5000;
+        };
+
         colors = {
           cursor = "#FB8C00"; # Primary in DMS 
           vi-cursor = "#FB8C00";
