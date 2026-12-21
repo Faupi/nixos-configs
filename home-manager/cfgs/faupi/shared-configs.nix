@@ -4,8 +4,8 @@
   command-not-found.enable = true;
   dank-material-shell.enable = true;
   easyeffects.enable = true;
-  konsole.enable = true;
   prusa-slicer.enable = true;
+  rio.enable = true;
   telegram.enable = true;
 
   dolphin = {

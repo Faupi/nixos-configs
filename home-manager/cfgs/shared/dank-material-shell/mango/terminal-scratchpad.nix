@@ -9,7 +9,7 @@ in
         "app_id:^scratchpad-terminal$,is_named_scratchpad:1,width:0.9,height:0.8"
       ];
       bind = [
-        "SUPER,grave,toggle_named_scratchpad,scratchpad-terminal,none,${getExe pkgs.kitty} --app-id=scratchpad-terminal"
+        "SUPER,grave,toggle_named_scratchpad,scratchpad-terminal,none,${getExe pkgs.rio} --app-id=scratchpad-terminal"
       ];
     };
   };

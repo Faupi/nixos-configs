@@ -40,6 +40,7 @@ rec {
     maliit-keyboard = homeManagerConfigs.shared.maliit-keyboard;
     plasma = homeManagerConfigs.shared.kde-plasma;
     prusa-slicer = homeManagerConfigs.shared.prusa-slicer;
+    rio = homeManagerConfigs.shared.rio;
     spotify = homeManagerConfigs.shared.spotify;
     syncDesktopItems = homeManagerConfigs.shared.syncDesktopItems;
     teams = homeManagerConfigs.shared.teams;
