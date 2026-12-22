@@ -43,6 +43,7 @@ with lib; {
       "zen.view.sidebar-expanded" = true;
       "zen.view.sidebar-collapsed.hide-mute-button" = false; # Currently buggy, hides active playing icon too
       "zen.view.compact.should-enable-at-startup" = true;
+      "zen.keyboard.shortcuts.override-page-shortcuts" = false; # Let websites override shortcuts so shit like CTRL+I for italics works. Wish I could just disable the browser ones as a whole easily, too bad!
     }
 
     # Telemetry
